@@ -116,3 +116,59 @@ _All mandatory settings have no default value and must be provided_
 |AMQP_EXCHANGE|Exchange where messages are sent|leav_core||
 |AMQP_ROUTING_KEY|Routing key of messages|files.event||
 |AMQP_TYPE|Exchange type|direct||
+
+## Preview generator
+Config folder: `apps/preview-generator/config`
+
+### Available settings
+
+_All mandatory settings have no default value and must be provided_
+|Env variable|Description|Default value|Mandatory|
+|---|---|---|---|
+|**Paths**|
+|INPUT_ROOT_PATH|Original files path||*|
+|OUTPUT_ROOT_PATH|Directory where generated files are stored||*|
+|ICC_PATH|Path of ICC profiles||*|
+|**RabbitMQ**|
+|AMQP_HOST|Host of RabbitMQ server||*|
+|AMQP_PORT|Port of RabbitMQ server|5672||
+|AMQP_USERNAME|Username of RabbitMQ server||*|
+|AMQP_PWD|Password of RabbitMQ server||*|
+|AMQP_TYPE|Exchange type|direct||
+|AMQP_QUEUE_IN|Queue where preview request are read|files_preview_request||
+|AMQP_EXCHANGE_IN|Exchange where preview request are read|leav_core||
+|AMQP_ROUTING_KEY_IN|Routing key of preview requests messages|files.previewRequest||
+|AMQP_QUEUE_OUT|Queue for preview request responses|files_preview_response||
+|AMQP_EXCHANGE_OUT|Exchange where preview response are sent|leav_core||
+|AMQP_ROUTING_KEY_OUT|Routing key of preview response messages|files.previewResponse||
+|**Verbose mode**|
+|VERBOSE|Enable verbose mode. Will log any preview request received and generated files|||
+
+
+## Sync scan
+Config folder: `apps/sync-scan/config`
+
+### Available settings
+
+_All mandatory settings have no default value and must be provided_
+|Env variable|Description|Default value|Mandatory|
+|---|---|---|---|
+|**Allowed/ignored files**|
+|ALLOW_FILES_LIST|List of comma seperated [minimatch](https://github.com/isaacs/minimatch#minimatch) patterns of allowed files|'' (all allowed)||
+|IGNORE_FILES_LIST|List of comma seperated [minimatch](https://github.com/isaacs/minimatch#minimatch) patterns of ignored files|'' (nothing ignored)||
+|**GraphQL API (core)**|
+|GRAPHQL_URI|URL of GraphQL API||*|
+|GRAPHQL_API_KEY|API key for authentication||*|
+|GRAPHQL_TREE_ID|ID of files tree to compare file system against|files_tree||
+|**Files path**|
+|FILESYSTEM_ABSOLUTE_PATH|Directory to check||*|
+|**RabbitMQ**|
+|AMQP_PROTOCOL|Protocol for communication with RabbitMQ|amqp||
+|AMQP_HOST|Host of RabbitMQ server||*|
+|AMQP_PORT|Port of RabbitMQ server|5672||
+|AMQP_USERNAME|Username of RabbitMQ server||*|
+|AMQP_PWD|Password of RabbitMQ server||*|
+|AMQP_EXCHANGE|Exchange where messages are sent|leav_core||
+|AMQP_ROUTING_KEY|Routing key of messages|files.event||
+|AMQP_TYPE|Exchange type|direct||
+|AMQP_ROOT_KEY|Files root key|files1||
