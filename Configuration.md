@@ -6,7 +6,7 @@ Default configuration can be overridden in 2 ways:
 ## Core
 Config folder: `apps/core/config`
 
-Available settings:
+### Available settings
 
 _All mandatory settings have no default value and must be provided_
 |Env variable|Description|Default value|Mandatory|
