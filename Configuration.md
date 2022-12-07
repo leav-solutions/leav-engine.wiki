@@ -26,7 +26,7 @@ _All mandatory settings have no default value and must be provided_
 |SERVER_SYSTEM_USER_EMAIL|System user default email|system@leav-engine.com||
 |**ArangoDB**|
 |ARANGO_URL|ArangoDB URL, including username and password||*|
-|DB_NAME|Database name|leav_core||
+|DB_NAME|Database name||*|
 |**Cache**|
 |DISK_CACHE_DIRECTORY|Directory where disk cache will be stored|/cache||
 |**Elastic Search**|
@@ -88,3 +88,31 @@ _All mandatory settings have no default value and must be provided_
 |**DB profiling**|
 |DB_PROFILER_ENABLE|Enable database profiling. This will add a "dbProfiler" section in all API calls. Do not use in production as it slows down every calls to DB|||
 
+## Automate Scan
+
+Config folder: `apps/automate-scan/config`
+
+### Available settings
+
+_All mandatory settings have no default value and must be provided_
+|Env variable|Description|Default value|Mandatory|
+|---|---|---|---|
+|**Allowed/ignored files**|
+|ALLOW_FILES_LIST|List of comma seperated [minimatch](https://github.com/isaacs/minimatch#minimatch) patterns of allowed files|'' (all allowed)||
+|IGNORE_FILES_LIST|List of comma seperated [minimatch](https://github.com/isaacs/minimatch#minimatch) patterns of ignored files|'' (nothing ignored)||
+|**Root settings**|
+|ROOT_PATH|Directory to monitor||*|
+|ROOT_KEY|Root key to identify events related to this directory among all events. Useful when running multiple automate scan on multiple directories. Still mandatory even with only one automate scan running||*|
+|**Redis**|
+|REDIS_HOST|Host of Redis server||*|
+|REDIS_PORT|Port of Redis server||*|
+|**RabbitMQ**|
+|AMQP_PROTOCOL|Protocol for communication with RabbitMQ|amqp||
+|AMQP_HOST|Host of RabbitMQ server||*|
+|AMQP_PORT|Port of RabbitMQ server|5672||
+|AMQP_USERNAME|Username of RabbitMQ server||*|
+|AMQP_PWD|Password of RabbitMQ server||*|
+|AMQP_QUEUE|Queue for files events|files_events||
+|AMQP_EXCHANGE|Exchange where messages are sent|leav_core||
+|AMQP_ROUTING_KEY|Routing key of messages|files.event||
+|AMQP_TYPE|Exchange type|direct||
