@@ -12,7 +12,7 @@ Configuration folder: `apps/core/config`
 
 _All mandatory settings have no default value and must be provided._
 |Environment variable|Description|Default value|Mandatory|
-|---|---|:---:|:---:|
+|---|:---:|:---:|:---:|
 &nbsp;
 **Core server**
 |SERVER_HOST|Server host|localhost||
